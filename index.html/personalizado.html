@@ -1,0 +1,1703 @@
+<!-- ===========================
+     eventos.html (COMPLETO)
+     Cake Fit · Cake 1–3 pisos (Eventos)
+     CAMBIOS SOLICITADOS:
+     ✅ Si es 1 piso: se oculta "Sabores por piso" (solo 1 sabor)
+     ✅ Altura: SOLO Normal / Alto (se elimina "Baja")
+     ✅ Alto: Total = total + 50%  (x1.5)
+     ✅ Alto: Porciones se multiplican x2
+     ✅ PDF incluye foto referencia (si existe) + métodos de pago en pie
+     =========================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cake Fit | Cake 1–3 pisos</title>
+
+<style>
+:root{
+  --verde:#2f7d57;
+  --verde-oscuro:#245f43;
+  --dorado:#c9a24d;
+  --fondo:#f4faf7;
+  --texto:#1f2a24;
+  --gris:#5b6b62;
+  --borde:#dfe8e2;
+  --sombra:0 18px 40px rgba(0,0,0,.10);
+  --radio:18px;
+  --verde-claro:#e9f5ef;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color:var(--texto);
+  background:
+    radial-gradient(900px 450px at 15% 8%, rgba(47,125,87,.14), transparent 60%),
+    radial-gradient(900px 450px at 90% 12%, rgba(201,162,77,.15), transparent 60%),
+    linear-gradient(180deg,var(--fondo),#ffffff 55%);
+  min-height:100vh;
+  padding:24px 16px 40px;
+}
+
+.wrapper{
+  max-width:1240px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1.25fr .95fr;
+  gap:18px;
+}
+@media (max-width: 980px){ .wrapper{grid-template-columns:1fr} }
+
+.card{
+  background:rgba(255,255,255,.93);
+  border:1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow:hidden;
+}
+
+.header{
+  padding:20px 22px 16px;
+  background: linear-gradient(135deg, rgba(47,125,87,.13), rgba(201,162,77,.10));
+  border-bottom:1px solid var(--borde);
+}
+.header h1{ margin:0; font-size:18px; color:var(--verde-oscuro); }
+.header p{
+  margin:6px 0 0;
+  color:var(--gris);
+  font-size:13px;
+  line-height:1.35;
+}
+
+.content{ padding:18px 22px 22px; }
+
+.section{
+  border:1px solid var(--borde);
+  background:#fff;
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:14px;
+}
+
+.sectionTitle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.sectionTitle h2{ margin:0; font-size:14px; color:var(--verde-oscuro); }
+.helper{ font-size:12px; color:var(--gris); }
+
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media (max-width: 560px){ .grid2{grid-template-columns:1fr} }
+
+label{
+  display:block;
+  font-weight:900;
+  color:var(--texto);
+  font-size:13px;
+  margin-bottom:6px;
+}
+select, input[type="color"], input[type="text"], input[type="number"], input[type="file"]{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid var(--borde);
+  background:#fff;
+  font-size:14px;
+  outline:none;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+select:focus, input:focus{
+  border-color: rgba(47,125,87,.55);
+  box-shadow: 0 0 0 4px rgba(47,125,87,.12);
+}
+
+.small{
+  margin-top:8px;
+  font-size:12px;
+  color:var(--gris);
+  line-height:1.4;
+}
+
+.warn{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:14px;
+  background: rgba(201,162,77,.16);
+  border:1px solid rgba(201,162,77,.28);
+  color:#6a521f;
+  font-size:12.5px;
+  line-height:1.35;
+}
+
+.switchRow{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  border:1px solid var(--borde);
+  border-radius:14px;
+  background:#fff;
+  margin-top:10px;
+}
+.switchRow input{ width:18px; height:18px; }
+.switchRow span{ font-size:13px; font-weight:900; color:var(--texto); }
+
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border-radius:999px;
+  background: var(--verde-claro);
+  border:1px solid rgba(47,125,87,.18);
+  color: var(--verde-oscuro);
+  font-weight:900;
+  font-size:12px;
+}
+.badge.warn{
+  background: rgba(201,162,77,.14);
+  border-color: rgba(201,162,77,.32);
+  color:#6a521f;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.btn{
+  flex:1;
+  min-width:160px;
+  appearance:none;
+  border:0;
+  border-radius:14px;
+  padding:13px 14px;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:active{ transform: translateY(1px); }
+.btnPrimary{
+  background: var(--verde);
+  color:#fff;
+  box-shadow: 0 10px 18px rgba(47,125,87,.18);
+}
+.btnPrimary:hover{ background: var(--verde-oscuro); }
+.btnGhost{
+  background:#fff;
+  border:1px solid var(--borde);
+  color: var(--texto);
+}
+.btnGhost:hover{ box-shadow: 0 10px 18px rgba(0,0,0,.06); }
+
+/* ===== Preview Cake ===== */
+.previewWrap{ padding:18px 18px 20px; }
+
+.previewCard{
+  border:1px solid var(--borde);
+  border-radius:18px;
+  background:#fff;
+  overflow:hidden;
+}
+
+.previewHead{
+  padding:14px 14px 12px;
+  border-bottom:1px solid var(--borde);
+  background:#fbfdfc;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.previewHead b{ color:var(--verde-oscuro); font-size:14px; }
+.previewHead .meta{ color:var(--gris); font-size:12px; margin-top:4px; }
+.kpi{
+  text-align:right;
+  font-size:12px;
+  color:var(--gris);
+}
+.kpi strong{
+  display:block;
+  color:var(--verde-oscuro);
+  font-size:16px;
+  margin-top:2px;
+}
+
+.previewStage{
+  padding:18px 14px 16px;
+  background:
+    radial-gradient(280px 140px at 50% 18%, rgba(47,125,87,.12), transparent 70%),
+    linear-gradient(180deg, #fff, #fbfbfb);
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  min-height:380px;
+  position:relative;
+}
+
+.cake{
+  width:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  position:relative;
+}
+
+.shadowFloor{
+  position:absolute;
+  bottom:18px;
+  width:300px;
+  height:28px;
+  background: radial-gradient(closest-side, rgba(0,0,0,.18), transparent 70%);
+  filter: blur(1px);
+  opacity:.65;
+}
+
+.basePlate{
+  width:320px;
+  height:18px;
+  border-radius:999px;
+  background: linear-gradient(135deg, #cfd7d1, #f2f5f3);
+  border:1px solid rgba(0,0,0,.10);
+  box-shadow: 0 10px 18px rgba(0,0,0,.10);
+  position:relative;
+  z-index:1;
+}
+.basePlate::after{
+  content:"";
+  position:absolute;
+  inset:4px 10px;
+  border-radius:999px;
+  background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.15));
+  opacity:.65;
+}
+
+.tier{
+  position:relative;
+  border-radius:24px;
+  border:1px solid rgba(0,0,0,.08);
+  overflow:hidden;
+  z-index:2;
+  box-shadow: 0 14px 22px rgba(0,0,0,.12);
+}
+.tier::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(180px 50px at 25% 12%, rgba(255,255,255,.50), transparent 62%),
+    radial-gradient(180px 50px at 75% 18%, rgba(255,255,255,.20), transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.20), transparent 58%);
+  pointer-events:none;
+}
+
+.tierLabel{
+  position:absolute;
+  left:10px;
+  bottom:9px;
+  font-size:11px;
+  font-weight:900;
+  color:rgba(0,0,0,.55);
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(0,0,0,.08);
+  padding:5px 8px;
+  border-radius:999px;
+}
+.tierFlavor{
+  position:absolute;
+  right:10px;
+  bottom:9px;
+  font-size:11px;
+  font-weight:900;
+  color:rgba(0,0,0,.55);
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(0,0,0,.08);
+  padding:5px 8px;
+  border-radius:999px;
+  max-width:62%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.accLayer{
+  position:absolute;
+  inset:-10px -10px 0 -10px;
+  pointer-events:none;
+  z-index:6;
+}
+
+.topper{
+  width:62px;height:62px;
+  border-radius:18px;
+  background: linear-gradient(135deg, rgba(201,162,77,.55), rgba(201,162,77,.18));
+  border:1px solid rgba(201,162,77,.40);
+  box-shadow: 0 10px 16px rgba(0,0,0,.10);
+  position:absolute;
+  top:-44px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+}
+.topper::after{
+  content:"✦";
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(106,82,31,.75);
+  font-weight:900; font-size:22px;
+}
+
+.flowers{
+  position:absolute;
+  left:50%;
+  top:-26px;
+  transform:translateX(-50%);
+  display:none;
+  gap:8px;
+}
+.flower{
+  width:22px;height:22px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 8px 12px rgba(0,0,0,.08);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.75), rgba(255,255,255,.10));
+}
+.fruits{
+  position:absolute;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+  gap:8px;
+}
+.fruit{
+  width:18px;height:18px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 8px 12px rgba(0,0,0,.08);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.65), rgba(255,255,255,.12));
+}
+.fruit.red{ background-color:#d94848; }
+.fruit.pink{ background-color:#e86aa8; }
+.fruit.orange{ background-color:#ef8a3b; }
+
+.legend{
+  padding:12px 14px 14px;
+  border-top:1px solid var(--borde);
+  color:var(--gris);
+  font-size:12px;
+  line-height:1.4;
+}
+
+.rowInfo{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid var(--borde);
+  border-radius:14px;
+  background:#fff;
+  margin-top:10px;
+}
+.rowInfo .k{ font-size:12px; color:var(--gris); font-weight:900; }
+.rowInfo .v{ font-size:12px; font-weight:950; color:var(--verde-oscuro); text-align:right; }
+
+.totalBox{
+  margin-top:10px;
+  border-radius: 16px;
+  padding:14px;
+  background: linear-gradient(135deg, var(--verde), var(--dorado));
+  color:white;
+  box-shadow: 0 10px 18px rgba(0,0,0,.12);
+}
+.totalBox .tLabel{ font-size:12px; opacity:.92; }
+.totalBox .tValue{ font-size:26px; font-weight:950; margin-top:6px; }
+
+/* Foto referencia */
+.refWrap{
+  display:grid;
+  grid-template-columns: 1fr 120px;
+  gap:12px;
+  align-items:start;
+}
+@media (max-width: 560px){ .refWrap{ grid-template-columns:1fr; } }
+.refPreview{
+  width:120px;
+  height:120px;
+  border-radius:16px;
+  border:1px dashed var(--borde);
+  background:#fbfdfc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:var(--gris);
+  font-size:12px;
+  font-weight:900;
+}
+.refPreview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <!-- CONTROLES -->
+  <div class="card">
+    <div class="header">
+      <h1>💍 Cake 1–3 pisos (Eventos)</h1>
+      <p>Calcula total por tamaño y extras. Si el cake es <b>Alto</b>: el total sube <b>+50%</b> y el rinde se multiplica <b>x2</b>.</p>
+    </div>
+
+    <div class="content">
+
+      <!-- ESTRUCTURA -->
+      <div class="section">
+        <div class="sectionTitle">
+          <h2>🧩 Estructura</h2>
+          <div class="helper">Pisos, tamaños y altura</div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="pisos">Cantidad de pisos</label>
+            <select id="pisos">
+              <option value="1">1 piso</option>
+              <option value="2" selected>2 pisos</option>
+              <option value="3">3 pisos</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="evento">Evento</label>
+            <select id="evento">
+              <option value="Cumpleaños" selected>Cumpleaños</option>
+              <option value="Quinceaños">Quinceaños</option>
+              <option value="Bautizo">Bautizo</option>
+              <option value="Boda">Boda</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div id="tier1Wrap">
+            <label for="t1">Piso 1 (abajo)</label>
+            <select id="t1"></select>
+          </div>
+
+          <div id="tier2Wrap">
+            <label for="t2">Piso 2 (medio)</label>
+            <select id="t2"></select>
+          </div>
+
+          <div id="tier3Wrap" style="display:none;">
+            <label for="t3">Piso 3 (arriba)</label>
+            <select id="t3"></select>
+          </div>
+
+          <div>
+            <label for="altura">Altura</label>
+            <select id="altura">
+              <option value="normal" selected>Normal</option>
+              <option value="alta">Alto (+50%) · Rinde x2</option>
+            </select>
+            <div class="small">Capas por piso: <b><span id="capasTxt">3</span></b> bizcochos.</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warnSizes">
+          ✅ Recomendación: el piso de arriba debe ser más pequeño que el de abajo.
+        </div>
+
+        <div class="rowInfo">
+          <div>
+            <div class="k">Rinde aprox</div>
+            <div class="small">Suma de porciones por piso (si es Alto, x2)</div>
+          </div>
+          <div class="v"><span id="porcionesTxt">—</span></div>
+        </div>
+      </div>
+
+      <!-- SABORES (POR PISO) — se oculta si 1 piso -->
+      <div class="section" id="saboresSection">
+        <div class="sectionTitle">
+          <h2>🍰 Sabores (por piso)</h2>
+          <div class="helper">O el mismo para todos</div>
+        </div>
+
+        <div class="switchRow">
+          <input type="checkbox" id="mismoSabor" checked />
+          <span>Usar el mismo sabor en todos los pisos</span>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div id="sabor1Wrap">
+            <label for="sabor1">Sabor piso 1</label>
+            <select id="sabor1"></select>
+          </div>
+          <div id="sabor2Wrap">
+            <label for="sabor2">Sabor piso 2</label>
+            <select id="sabor2"></select>
+          </div>
+          <div id="sabor3Wrap" style="display:none;">
+            <label for="sabor3">Sabor piso 3</label>
+            <select id="sabor3"></select>
+          </div>
+          <div>
+            <label for="notaSabores">Nota (opcional)</label>
+            <input id="notaSabores" type="text" placeholder="Ej: arriba vainilla, abajo chocolate" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SABOR ÚNICO (cuando 1 piso) -->
+      <div class="section" id="saborUnicoSection" style="display:none;">
+        <div class="sectionTitle">
+          <h2>🍰 Sabor</h2>
+          <div class="helper">1 piso</div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="saborUnico">Sabor</label>
+            <select id="saborUnico"></select>
+            <div class="small">Para 1 piso no hace falta “sabores por piso”.</div>
+          </div>
+          <div>
+            <label for="notaSabores2">Nota (opcional)</label>
+            <input id="notaSabores2" type="text" placeholder="Ej: vainilla con chispas / extra intenso" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ARMADO -->
+      <div class="section">
+        <div class="sectionTitle">
+          <h2>🧁 Armado (igual a personalizado)</h2>
+          <div class="helper">Se aplica a TODOS los pisos</div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="harina">🌾 Harina</label>
+            <select id="harina">
+              <option value="Avena" selected>Avena</option>
+              <option value="Almendra">Almendra (+)</option>
+            </select>
+            <div class="small">Almendra suma por piso según tamaño.</div>
+          </div>
+
+          <div>
+            <label for="bizcocho">🍰 Bizcocho (base)</label>
+            <select id="bizcocho"></select>
+            <div class="small">Regla lácteos (igual a tu personalizado).</div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div>
+            <label for="relleno">🥧 Relleno</label>
+            <select id="relleno">
+              <option value="">Sin relleno</option>
+              <optgroup label="🌱 Sin lácteos – incluidos">
+                <option>Pastelera vainilla</option>
+                <option>Pastelera maracuyá</option>
+                <option>Pastelera limón</option>
+                <option>Dulce de leche de coco</option>
+              </optgroup>
+              <optgroup label="🌱 Sin lácteos – con costo">
+                <option>Chocolate</option>
+                <option>Pistacho</option>
+                <option>Dulce de leche almendra</option>
+              </optgroup>
+              <optgroup label="🥛 Con lácteos">
+                <option>Dulce de leche vaca</option>
+                <option>Yogurt griego con queso crema</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="cobertura">🎨 Cobertura</label>
+            <select id="cobertura">
+              <option value="">Sencilla</option>
+              <optgroup label="🌱 Sin lácteos – incluidos">
+                <option>Pastelera vainilla</option>
+                <option>Pastelera maracuyá</option>
+                <option>Pastelera limón</option>
+              </optgroup>
+              <optgroup label="🌱 Sin lácteos – con costo">
+                <option>Chocolate</option>
+                <option>Pistacho</option>
+                <option>Dulce de leche almendra</option>
+              </optgroup>
+              <optgroup label="🥛 Con lácteos">
+                <option>Dulce de leche vaca</option>
+                <option>Yogurt griego con queso crema</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div>
+            <label for="decoracion">✨ Decoración</label>
+            <select id="decoracion">
+              <option value="">Sin decoración</option>
+              <option value="flores">🌸 Flores</option>
+              <option value="frutas">🍓 Frutas</option>
+              <option value="frutasflores"> Frutas y flores</option>
+              <option value="frutosrojos">🍒 Frutos rojos</option>
+            </select>
+            <div class="small">Costo según tamaño del piso MÁS GRANDE.</div>
+          </div>
+
+          <div>
+            <label for="tema">Tema (texto)</label>
+            <input id="tema" type="text" placeholder="Ej: Blanco + dorado elegante" />
+          </div>
+        </div>
+
+        <div class="badges" aria-live="polite">
+          <span class="badge">✔ Sin Gluten</span>
+          <span class="badge">✔ Sin Azúcar</span>
+          <span class="badge" id="lacteoBadge">✔ Sin Lácteos</span>
+        </div>
+      </div>
+
+      <!-- FOTO REFERENCIA -->
+      <div class="section">
+        <div class="sectionTitle">
+          <h2>🖼️ Foto de referencia</h2>
+          <div class="helper">Se anexará en la cotización (PDF)</div>
+        </div>
+
+        <div class="refWrap">
+          <div>
+            <label for="refImg">Subir imagen (opcional)</label>
+            <input id="refImg" type="file" accept="image/*" />
+            <div class="small">
+              Sugerencia: foto clara. (JPG/PNG). Se ajusta al PDF automáticamente.
+            </div>
+          </div>
+
+          <div class="refPreview" id="refPreview">
+            Vista previa
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA PREVIA: COLOR + ACCESORIOS -->
+      <div class="section">
+        <div class="sectionTitle">
+          <h2>🎨 Vista previa</h2>
+          <div class="helper">Color y accesorios</div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="colorBase">Color principal</label>
+            <input type="color" id="colorBase" value="#f7f0e8" />
+          </div>
+          <div>
+            <label for="colorSombra">Tono secundario</label>
+            <input type="color" id="colorSombra" value="#efe2d6" />
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div>
+            <label for="accTopper">Topper</label>
+            <select id="accTopper">
+              <option value="no" selected>Sin topper</option>
+              <option value="si">Con topper</option>
+            </select>
+          </div>
+          <div>
+            <label for="accFlores">Flores</label>
+            <select id="accFlores">
+              <option value="no" selected>Sin flores</option>
+              <option value="si">Con flores</option>
+            </select>
+          </div>
+          <div>
+            <label for="accFrutas">Frutas</label>
+            <select id="accFrutas">
+              <option value="no" selected>Sin frutas</option>
+              <option value="si">Con frutas</option>
+            </select>
+          </div>
+          <div>
+            <label for="acabado">Acabado</label>
+            <select id="acabado">
+              <option value="liso" selected>Liso (smooth)</option>
+              <option value="textura">Textura suave</option>
+              <option value="semi">Semi-espátula</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="small">Los accesorios son referencia visual.</div>
+      </div>
+
+      <!-- TOTALES -->
+      <div class="section">
+        <div class="sectionTitle">
+          <h2>💵 Total</h2>
+          <div class="helper">Sumatoria por pisos + extras</div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="override12">Precio 12” (asesor)</label>
+            <input id="override12" type="number" min="0" step="0.01" placeholder="114.00" />
+            <div class="small">Si un piso es 12”, ajusta aquí el precio real.</div>
+          </div>
+
+          <div>
+            <label for="montoAdicional">Monto adicional (asesor)</label>
+            <input id="montoAdicional" type="number" min="0" step="0.01" placeholder="0.00" />
+            <div class="small">Disponible para boda o cualquier evento.</div>
+          </div>
+        </div>
+
+        <div class="rowInfo">
+          <div>
+            <div class="k">Desglose rápido</div>
+            <div class="small" id="desglose">—</div>
+          </div>
+          <div class="v">$<span id="total">0.00</span></div>
+        </div>
+
+        <div class="totalBox">
+          <div class="tLabel">Este cake rinde aprox</div>
+          <div class="tValue"><span id="rindeTotal">—</span></div>
+          <div class="small" style="color:rgba(255,255,255,.9);margin-top:8px;">
+            *Si es Alto: el rinde se multiplica x2.*
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btnPrimary" id="btnPDF">📄 Generar PDF</button>
+        <button class="btn btnPrimary" id="btnEnviar">📲 Enviar por WhatsApp</button>
+        <button class="btn btnGhost" onclick="location.href='index.html'">⬅️ Volver</button>
+      </div>
+
+      <div class="small" style="margin-top:10px;">
+        Si el PDF no baja: abre la web desde un servidor (Live Server / hosting), no desde <b>file://</b>.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="card">
+    <div class="previewWrap">
+      <div class="previewCard">
+        <div class="previewHead">
+          <div>
+            <b>Vista previa</b>
+            <div class="meta" id="previewMeta">2 pisos · Evento: Cumpleaños</div>
+          </div>
+          <div class="kpi">
+            Total estimado
+            <strong>$<span id="kpiTotal">0.00</span></strong>
+          </div>
+        </div>
+
+        <div class="previewStage">
+          <div class="shadowFloor"></div>
+
+          <div class="cake">
+            <div class="accLayer">
+              <div class="topper" id="topperEl"></div>
+
+              <div class="flowers" id="flowersEl">
+                <div class="flower"></div>
+                <div class="flower"></div>
+                <div class="flower"></div>
+              </div>
+
+              <div class="fruits" id="fruitsEl">
+                <div class="fruit red"></div>
+                <div class="fruit pink"></div>
+                <div class="fruit orange"></div>
+                <div class="fruit red"></div>
+              </div>
+            </div>
+
+            <div class="tier" id="tier3" style="display:none;">
+              <div class="tierLabel" id="label3">6”</div>
+              <div class="tierFlavor" id="flav3">—</div>
+            </div>
+
+            <div class="tier" id="tier2">
+              <div class="tierLabel" id="label2">8”</div>
+              <div class="tierFlavor" id="flav2">—</div>
+            </div>
+
+            <div class="tier" id="tier1">
+              <div class="tierLabel" id="label1">9”</div>
+              <div class="tierFlavor" id="flav1">—</div>
+            </div>
+
+            <div class="basePlate"></div>
+          </div>
+        </div>
+
+        <div class="legend" id="legend">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===========================
+   PRECIOS / PORCIONES
+   =========================== */
+const base = {6:37.99,7:50.99,8:63.99,9:75.99};
+const base12Estimado = 114.00;
+
+const harinaAlmendra = {6:6,7:8,8:10,9:12,12:16};
+
+const costos = {
+  Chocolate:{6:5,7:7,8:8.5,9:10,12:14},
+  Pistacho:{6:3,7:5,8:7,9:10,12:14},
+  "Dulce de leche almendra":{6:3,7:5,8:7,9:10,12:14},
+  "Dulce de leche vaca":{6:3,7:5,8:7,9:10,12:14}
+};
+
+const decoracionCostos = {
+  flores:{6:5,7:7,8:9,9:11,12:16},
+  frutas:{6:5,7:7,8:9,9:11,12:16},
+  frutasflores:{6:5,7:7,8:9,9:11,12:16},
+  frutosrojos:{6:7,7:9,8:12,9:15,12:22}
+};
+
+const porciones = {
+  6:[6,8],
+  7:[8,10],
+  8:[12,15],
+  9:[16,20],
+  12:[28,35]
+};
+
+const sabores = ["Vainilla","Chocolate","Zanahoria","Guineo","Marmoleado","Red Velvet"];
+
+/* ===========================
+   DOM
+   =========================== */
+const $ = (id)=>document.getElementById(id);
+
+const pisos = $("pisos");
+const evento = $("evento");
+
+const t1 = $("t1");
+const t2 = $("t2");
+const t3 = $("t3");
+const tier1Wrap = $("tier1Wrap");
+const tier2Wrap = $("tier2Wrap");
+const tier3Wrap = $("tier3Wrap");
+
+const altura = $("altura");
+const capasTxt = $("capasTxt");
+
+const porcionesTxt = $("porcionesTxt");
+const rindeTotal = $("rindeTotal");
+const warnSizes = $("warnSizes");
+
+const saboresSection = $("saboresSection");
+const saborUnicoSection = $("saborUnicoSection");
+const mismoSabor = $("mismoSabor");
+const sabor1 = $("sabor1");
+const sabor2 = $("sabor2");
+const sabor3 = $("sabor3");
+const saborUnico = $("saborUnico");
+const notaSabores = $("notaSabores");
+const notaSabores2 = $("notaSabores2");
+
+const sabor1Wrap = $("sabor1Wrap");
+const sabor2Wrap = $("sabor2Wrap");
+const sabor3Wrap = $("sabor3Wrap");
+
+const harina = $("harina");
+const bizcocho = $("bizcocho");
+const relleno = $("relleno");
+const cobertura = $("cobertura");
+const decoracion = $("decoracion");
+const lacteoBadge = $("lacteoBadge");
+
+const colorBase = $("colorBase");
+const colorSombra = $("colorSombra");
+const acabado = $("acabado");
+const accTopper = $("accTopper");
+const accFlores = $("accFlores");
+const accFrutas = $("accFrutas");
+const tema = $("tema");
+
+const override12 = $("override12");
+const montoAdicional = $("montoAdicional");
+
+const totalEl = $("total");
+const kpiTotal = $("kpiTotal");
+const desglose = $("desglose");
+
+const previewMeta = $("previewMeta");
+const legend = $("legend");
+
+const tier1El = $("tier1");
+const tier2El = $("tier2");
+const tier3El = $("tier3");
+
+const label1 = $("label1");
+const label2 = $("label2");
+const label3 = $("label3");
+
+const flav1 = $("flav1");
+const flav2 = $("flav2");
+const flav3 = $("flav3");
+
+const topperEl = $("topperEl");
+const flowersEl = $("flowersEl");
+const fruitsEl = $("fruitsEl");
+
+// Foto referencia
+const refImg = $("refImg");
+const refPreview = $("refPreview");
+let refImageDataUrl = "";
+
+/* ===========================
+   HELPERS
+   =========================== */
+function money(n){ return Number(n||0).toFixed(2); }
+function escapeHtml(str){
+  return String(str||"").replace(/[&<>"']/g, (m)=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"
+  }[m]));
+}
+function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+function capasPorPiso(){
+  return (altura.value === "alta") ? 4 : 3;
+}
+function alturaPriceFactor(){
+  // ✅ Alto: total + 50%
+  return (altura.value === "alta") ? 1.5 : 1;
+}
+function alturaPorcionesFactor(){
+  // ✅ Alto: porciones x2
+  return (altura.value === "alta") ? 2 : 1;
+}
+function heightByAltura(){
+  return (altura.value === "alta") ? 82 : 66;
+}
+function sizeToWidth(inches){
+  const w = 70 + (Number(inches) * 17);
+  return clamp(w, 170, 340);
+}
+function setTierGradient(el){
+  const baseC = colorBase.value;
+  const shadeC = colorSombra.value;
+  el.style.background = `linear-gradient(180deg, ${baseC} 0%, ${baseC} 60%, ${shadeC} 100%)`;
+}
+function applyFinish(tier, finish){
+  if(finish === "liso"){
+    tier.style.filter = "none";
+  }else if(finish === "textura"){
+    tier.style.filter = "contrast(1.02) saturate(1.02)";
+  }else{
+    tier.style.filter = "contrast(1.06) saturate(1.03)";
+  }
+}
+
+function fillSelectWithSizes(sel, values, selected){
+  sel.innerHTML = "";
+  values.forEach(v=>{
+    const o = document.createElement("option");
+    o.value = String(v);
+    o.textContent = `${v}”`;
+    if(String(v) === String(selected)) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+function fillSabores(select){
+  select.innerHTML = "";
+  sabores.forEach(s=>{
+    const o = document.createElement("option");
+    o.value = s;
+    o.textContent = s;
+    select.appendChild(o);
+  });
+}
+function fillBizcocho(){
+  bizcocho.innerHTML = "";
+  sabores.forEach(s=>{
+    const o = document.createElement("option");
+    o.value = s;
+    o.textContent = s;
+    bizcocho.appendChild(o);
+  });
+}
+
+function manoDeObraPorPisos(n){
+  if(n===3) return 50;
+  if(n===2) return 20;
+  return 0; // 1 piso
+}
+
+function getBasePrice(size){
+  const s = Number(size);
+  if (s === 12){
+    const override = Number(override12.value || 0);
+    return override > 0 ? override : base12Estimado;
+  }
+  return base[s] || 0;
+}
+function getExtraCost(table, size, key){
+  if (!key) return 0;
+  const s = Number(size);
+  if (!table[key]) return 0;
+  return Number(table[key][s] || 0);
+}
+function getPorcionesRange(size){
+  const s = Number(size);
+  return porciones[s] || [0,0];
+}
+
+/* sizes según pisos */
+function getSizesArray(){
+  const n = Number(pisos.value);
+  const sizes = [];
+  if(n >= 1) sizes.push(Number(t1.value));
+  if(n >= 2) sizes.push(Number(t2.value));
+  if(n >= 3) sizes.push(Number(t3.value));
+  return sizes.filter(s=>!!s);
+}
+
+function syncPisosUI(){
+  const n = Number(pisos.value);
+
+  // tamaños
+  tier1Wrap.style.display = (n>=1) ? "block" : "none";
+  tier2Wrap.style.display = (n>=2) ? "block" : "none";
+  tier3Wrap.style.display = (n>=3) ? "block" : "none";
+
+  // preview
+  tier1El.style.display = (n>=1) ? "block" : "none";
+  tier2El.style.display = (n>=2) ? "block" : "none";
+  tier3El.style.display = (n>=3) ? "block" : "none";
+
+  // ✅ sabores: si 1 piso => ocultar sabores por piso y mostrar sabor único
+  if(n === 1){
+    saboresSection.style.display = "none";
+    saborUnicoSection.style.display = "block";
+  }else{
+    saboresSection.style.display = "block";
+    saborUnicoSection.style.display = "block"; // lo dejamos oculto abajo por CSS? NO: aquí lo ocultamos
+    saborUnicoSection.style.display = "none";
+  }
+
+  // sabores por piso UI
+  sabor1Wrap.style.display = (n>=1) ? "block" : "none";
+  sabor2Wrap.style.display = (n>=2) ? "block" : "none";
+  sabor3Wrap.style.display = (n>=3) ? "block" : "none";
+
+  if (mismoSabor.checked){
+    sabor2.disabled = true;
+    sabor3.disabled = true;
+  }else{
+    sabor2.disabled = false;
+    sabor3.disabled = false;
+  }
+}
+
+function getSaborPiso(i){
+  // si 1 piso, usamos saborUnico
+  if(Number(pisos.value) === 1) return saborUnico.value;
+
+  if (mismoSabor.checked) return sabor1.value;
+  return (i===1) ? sabor1.value : (i===2) ? sabor2.value : sabor3.value;
+}
+
+function updateAccesorios(){
+  topperEl.style.display = (accTopper.value === "si") ? "block" : "none";
+  flowersEl.style.display = (accFlores.value === "si") ? "flex" : "none";
+  fruitsEl.style.display = (accFrutas.value === "si") ? "flex" : "none";
+}
+
+function validarTamaños(){
+  const n = Number(pisos.value);
+  const s1 = Number(t1.value);
+  const s2 = Number(t2.value);
+  const s3 = Number(t3.value);
+
+  if(n === 1){
+    warnSizes.textContent = "✅ 1 piso: selecciona el tamaño que deseas.";
+    warnSizes.style.background = "rgba(201,162,77,.16)";
+    warnSizes.style.borderColor = "rgba(201,162,77,.28)";
+    warnSizes.style.color = "#6a521f";
+    return;
+  }
+
+  let ok = true;
+  if (!(s2 < s1)) ok = false;
+  if (n === 3 && !(s3 < s2)) ok = false;
+
+  warnSizes.textContent = ok
+    ? "✅ Recomendación: el piso de arriba debe ser más pequeño que el de abajo."
+    : "⚠️ Revisa tamaños: el piso superior debe ser más pequeño que el inferior.";
+
+  warnSizes.style.background = ok ? "rgba(201,162,77,.16)" : "rgba(255, 231, 231, .9)";
+  warnSizes.style.borderColor = ok ? "rgba(201,162,77,.28)" : "rgba(215, 120, 120, .5)";
+  warnSizes.style.color = ok ? "#6a521f" : "#7a2d2d";
+}
+
+function sumPorciones(){
+  const sizes = getSizesArray();
+  let min=0, max=0;
+  sizes.forEach(s=>{
+    const [a,b] = getPorcionesRange(s);
+    min += a; max += b;
+  });
+
+  const factor = alturaPorcionesFactor();
+  return [min*factor, max*factor];
+}
+
+function tieneLacteos(){
+  if (bizcocho.value === "Red Velvet") return true;
+  if (["Dulce de leche vaca","Yogurt griego con queso crema"].includes(relleno.value)) return true;
+  if (["Dulce de leche vaca","Yogurt griego con queso crema"].includes(cobertura.value)) return true;
+  return false;
+}
+function actualizarBadges(){
+  const lact = tieneLacteos();
+  lacteoBadge.textContent = lact ? "❌ Con Lácteos" : "✔ Sin Lácteos";
+  lacteoBadge.classList.toggle("warn", lact);
+}
+
+function calcularTotal(){
+  const n = Number(pisos.value);
+  const sizes = getSizesArray();
+
+  let totalBase = 0;
+  sizes.forEach(s=> totalBase += getBasePrice(s));
+
+  let extraHarina = 0;
+  if (harina.value === "Almendra"){
+    sizes.forEach(s => extraHarina += Number(harinaAlmendra[s] || 0));
+  }
+
+  let extraRelleno = 0;
+  let extraCobertura = 0;
+  sizes.forEach(s=>{
+    extraRelleno += getExtraCost(costos, s, relleno.value);
+    extraCobertura += getExtraCost(costos, s, cobertura.value);
+  });
+
+  let extraDecor = 0;
+  const largest = Math.max(...sizes);
+  if (decoracion.value){
+    extraDecor = Number((decoracionCostos[decoracion.value] || {})[largest] || 0);
+  }
+
+  const manoObra = manoDeObraPorPisos(n);
+  const adicional = Number(montoAdicional.value || 0);
+
+  const cakeTotal = totalBase + extraHarina + extraRelleno + extraCobertura + extraDecor + manoObra + adicional;
+  const totalFinal = cakeTotal * alturaPriceFactor();
+
+  totalEl.textContent = money(totalFinal);
+  kpiTotal.textContent = money(totalFinal);
+
+  const decoTxt = decoracion.value ? decoracion.options[decoracion.selectedIndex].text : "Sin";
+  const alturaTxt = altura.options[altura.selectedIndex].text;
+
+  desglose.textContent =
+    `Base: $${money(totalBase)} · Harina: $${money(extraHarina)} · Relleno: $${money(extraRelleno)} · ` +
+    `Cobertura: $${money(extraCobertura)} · Decor: $${money(extraDecor)} · Mano de obra: $${money(manoObra)} · ` +
+    `Adicional: $${money(adicional)} · Altura: ${alturaTxt} · Total: $${money(totalFinal)}`;
+
+  return { total: totalFinal, cakeTotal, alturaFactor: alturaPriceFactor(), totalBase, extraHarina, extraRelleno, extraCobertura, extraDecor, manoObra, adicional };
+}
+
+function updatePorcionesUI(){
+  const [min,max] = sumPorciones();
+  const txt = `${min} a ${max} porciones`;
+  porcionesTxt.textContent = txt;
+  rindeTotal.textContent = txt;
+}
+
+function enforceSizeRules(){
+  const n = Number(pisos.value);
+
+  if(n === 1) return;
+
+  const s1 = Number(t1.value);
+  if(n >= 2){
+    const allowedT2 = [9,8,7,6].filter(v=>v < s1);
+    const currentT2 = Number(t2.value);
+    const pick2 = allowedT2.includes(currentT2) ? currentT2 : (allowedT2[0] || 6);
+    fillSelectWithSizes(t2, allowedT2.length ? allowedT2 : [6], pick2);
+  }
+
+  if(n === 3){
+    const s2 = Number(t2.value);
+    const allowedT3 = [8,7,6].filter(v=>v < s2);
+    const currentT3 = Number(t3.value);
+    const pick3 = allowedT3.includes(currentT3) ? currentT3 : (allowedT3[0] || 6);
+    fillSelectWithSizes(t3, allowedT3.length ? allowedT3 : [6], pick3);
+  }
+}
+
+function updatePreview(){
+  syncPisosUI();
+  validarTamaños();
+  updateAccesorios();
+  actualizarBadges();
+
+  const nPisos = Number(pisos.value);
+  capasTxt.textContent = String(capasPorPiso());
+
+  const h = heightByAltura();
+
+  const s1 = Number(t1.value || 0);
+  const s2 = Number(t2.value || 0);
+  const s3 = Number(t3.value || 0);
+
+  const w1 = s1 ? sizeToWidth(s1) : 220;
+  const w2 = s2 ? sizeToWidth(s2) : 200;
+  const w3 = s3 ? sizeToWidth(s3) : 180;
+
+  if(nPisos >= 1){
+    tier1El.style.width = w1 + "px";
+    tier1El.style.height = h + "px";
+    setTierGradient(tier1El);
+    applyFinish(tier1El, acabado.value);
+    label1.textContent = s1 ? `${s1}”` : "—";
+    flav1.textContent = getSaborPiso(1) || "—";
+  }
+  if(nPisos >= 2){
+    tier2El.style.width = w2 + "px";
+    tier2El.style.height = h + "px";
+    setTierGradient(tier2El);
+    applyFinish(tier2El, acabado.value);
+    label2.textContent = s2 ? `${s2}”` : "—";
+    flav2.textContent = getSaborPiso(2) || "—";
+  }
+  if(nPisos >= 3){
+    tier3El.style.width = w3 + "px";
+    tier3El.style.height = h + "px";
+    setTierGradient(tier3El);
+    applyFinish(tier3El, acabado.value);
+    label3.textContent = s3 ? `${s3}”` : "—";
+    flav3.textContent = getSaborPiso(3) || "—";
+  }
+
+  previewMeta.textContent = `${nPisos} piso${nPisos>1?"s":""} · Evento: ${evento.value} · Capas: ${capasPorPiso()}`;
+
+  updatePorcionesUI();
+  const totals = calcularTotal();
+
+  const decoTxt = decoracion.value ? decoracion.options[decoracion.selectedIndex].text : "Sin decoración";
+
+  const sizesArr = getSizesArray();
+  const sizesTxt = sizesArr.length ? sizesArr.map(s=>`${s}”`).join(" / ") : "—";
+
+  const notaExtra = (nPisos===1 ? (notaSabores2.value || "") : (notaSabores.value || "")).trim();
+
+  legend.innerHTML =
+    `Tamaños: <b>${escapeHtml(sizesTxt)}</b> · Rinde: <b>${escapeHtml(rindeTotal.textContent)}</b><br/>` +
+    `Sabor: <b>${escapeHtml(getSaborPiso(1)||"—")}</b>` +
+    (nPisos>=2 ? ` · P2: <b>${escapeHtml(getSaborPiso(2)||"—")}</b>` : ``) +
+    (nPisos===3 ? ` · P3: <b>${escapeHtml(getSaborPiso(3)||"—")}</b>` : ``) +
+    `<br/>Armado: Harina <b>${escapeHtml(harina.value)}</b> · Bizcocho <b>${escapeHtml(bizcocho.value)}</b> · Relleno <b>${escapeHtml(relleno.value||"Sin")}</b> · Cobertura <b>${escapeHtml(cobertura.value||"Sencilla")}</b> · ${escapeHtml(decoTxt)}<br/>` +
+    `Altura <b>${escapeHtml(altura.options[altura.selectedIndex].text)}</b>` +
+    (tema.value.trim() ? `<br/>Tema: <b>${escapeHtml(tema.value.trim())}</b>` : "") +
+    (notaExtra ? `<br/>Nota: <b>${escapeHtml(notaExtra)}</b>` : "") +
+    `<br/>Total: <b>$${money(totals.total)}</b>`;
+}
+
+/* ===========================
+   INIT
+   =========================== */
+function initSizesByPisos(){
+  const n = Number(pisos.value);
+  if(n === 1){
+    fillSelectWithSizes(t1, [12,9,8,7,6], 8);
+  }else if(n === 2){
+    fillSelectWithSizes(t1, [12,9,8,7,6], 9);
+    fillSelectWithSizes(t2, [9,8,7,6], 7);
+  }else{
+    fillSelectWithSizes(t1, [12,9,8,7,6], 9);
+    fillSelectWithSizes(t2, [9,8,7,6], 7);
+    fillSelectWithSizes(t3, [8,7,6], 6);
+  }
+}
+function initSabores(){
+  fillSabores(sabor1);
+  fillSabores(sabor2);
+  fillSabores(sabor3);
+  fillSabores(saborUnico);
+
+  sabor1.value = "Vainilla";
+  sabor2.value = "Vainilla";
+  sabor3.value = "Vainilla";
+  saborUnico.value = "Vainilla";
+}
+function initBizcocho(){
+  fillBizcocho();
+  bizcocho.value = "Vainilla";
+}
+
+refImg.addEventListener("change", ()=>{
+  const file = refImg.files && refImg.files[0];
+  refImageDataUrl = "";
+  refPreview.innerHTML = "Vista previa";
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    refImageDataUrl = String(reader.result || "");
+    const img = document.createElement("img");
+    img.src = refImageDataUrl;
+    refPreview.innerHTML = "";
+    refPreview.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+});
+
+[
+  evento, altura,
+  mismoSabor, sabor1, sabor2, sabor3, saborUnico, notaSabores, notaSabores2,
+  harina, bizcocho, relleno, cobertura, decoracion,
+  colorBase, colorSombra, acabado,
+  accTopper, accFlores, accFrutas,
+  tema, override12, montoAdicional
+].forEach(el => el.addEventListener("input", ()=>{ enforceSizeRules(); updatePreview(); }));
+
+pisos.addEventListener("change", ()=>{
+  initSizesByPisos();
+  syncPisosUI();
+  enforceSizeRules();
+  updatePreview();
+});
+
+[t1, t2, t3].forEach(el => el.addEventListener("change", ()=>{
+  enforceSizeRules();
+  updatePreview();
+}));
+
+initSizesByPisos();
+initSabores();
+initBizcocho();
+syncPisosUI();
+enforceSizeRules();
+updatePreview();
+</script>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+async function toDataURL(url){
+  const res = await fetch(url, {cache:"no-store"});
+  if(!res.ok) throw new Error("No se pudo cargar: " + url);
+  const blob = await res.blob();
+  return await new Promise((resolve)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(blob);
+  });
+}
+function safeText(v, fallback="—"){
+  const s = String(v ?? "").trim();
+  return s ? s : fallback;
+}
+function lacteosTxt(){
+  return tieneLacteos() ? "Con lácteos" : "Sin lácteos";
+}
+function pickImageTypeFromDataUrl(dataUrl){
+  const m = String(dataUrl||"").match(/^data:image\/(png|jpeg|jpg);/i);
+  if(!m) return "PNG";
+  const t = m[1].toLowerCase();
+  return (t === "jpeg" || t === "jpg") ? "JPEG" : "PNG";
+}
+function getDecorText(){
+  if(!decoracion.value) return "Sin decoración";
+  return decoracion.options[decoracion.selectedIndex].text;
+}
+function getAccText(){
+  const a = [];
+  a.push(accTopper.value === "si" ? "Topper: Sí" : "Topper: No");
+  a.push(accFlores.value === "si" ? "Flores: Sí" : "Flores: No");
+  a.push(accFrutas.value === "si" ? "Frutas: Sí" : "Frutas: No");
+  return a.join(" · ");
+}
+
+function addPaymentFooter(doc, margen, pageW){
+  const gris = [90,105,98];
+
+  let y = 258;
+  doc.setDrawColor(220,220,220);
+  doc.line(margen, y-6, pageW - margen, y-6);
+
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(10);
+  doc.setTextColor(47,125,87);
+  doc.text("MÉTODOS DE PAGO – CAKE FIT", margen, y);
+
+  doc.setFont("helvetica","normal");
+  doc.setFontSize(9);
+  doc.setTextColor(...gris);
+
+  const lines = [
+    "Yappy: 6863-6913 (Yappy personal) · Titular: Ronny Colmenares",
+    "Pago con tarjeta: link de pago",
+    "Banco General · Cuenta de Ahorros: 04-05-98-312161-7 · Titular: Ronny Colmenares",
+    "Únicamente Tipo Express",
+    "IMPORTANTE: el pago debe ser completo · El pedido se procesa al recibir el comprobante",
+    "NO REALIZAMOS DEDICATORIAS"
+  ];
+
+  y += 6;
+  const maxW = pageW - margen*2;
+  lines.forEach((l)=>{
+    const wrapped = doc.splitTextToSize(l, maxW);
+    doc.text(wrapped, margen, y);
+    y += (wrapped.length * 4.4) + 1.2;
+  });
+}
+
+document.getElementById("btnPDF").addEventListener("click", async ()=>{
+  const n = Number(pisos.value);
+  const sizesArr = getSizesArray();
+  if(!sizesArr.length){
+    alert("Selecciona tamaños para generar el PDF.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({orientation:"portrait", unit:"mm", format:"a4"});
+
+  const pageW = 210;
+  const margen = 16;
+
+  const verde = [47,125,87];
+  const dorado = [201,162,77];
+  const gris = [90,105,98];
+
+  doc.setFillColor(...verde);
+  doc.rect(0,0,pageW,34,"F");
+
+  try{
+    const logoData = await toDataURL("img/logo.png");
+    doc.addImage(logoData, "PNG", margen, 4, 26, 26);
+  }catch(e){}
+
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(16);
+  doc.setTextColor(...dorado);
+  doc.text("COTIZACIÓN · CAKE FIT", pageW/2, 14, {align:"center"});
+
+  doc.setFont("helvetica","normal");
+  doc.setFontSize(10);
+  doc.setTextColor(255,255,255);
+  doc.text(`Cake ${n} piso${n>1?"s":""} (Eventos)`, pageW/2, 24, {align:"center"});
+
+  const fecha = new Date().toLocaleDateString("es-PA", {year:"numeric", month:"2-digit", day:"2-digit"});
+  doc.setTextColor(...gris);
+  doc.setFontSize(9);
+  doc.text(`Fecha: ${fecha}`, pageW - margen, 40, {align:"right"});
+
+  const [pMin, pMax] = sumPorciones();
+  const rinde = `${pMin} a ${pMax} porciones`;
+  const totals = calcularTotal();
+
+  const sizesTxt = sizesArr.map(s=>`${s}”`).join(" / ");
+  const capas = capasPorPiso();
+  const alturaTxt = altura.options[altura.selectedIndex].text;
+
+  const notaExtra = (n===1 ? (notaSabores2.value || "") : (notaSabores.value || "")).trim();
+
+  let y = 46;
+  doc.setDrawColor(...verde);
+  doc.setFillColor(233,245,239);
+  doc.roundedRect(margen, y, pageW - margen*2, 124, 4, 4, "F");
+
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(12);
+  doc.setTextColor(...verde);
+  doc.text("Detalles del pedido", margen+6, y+10);
+
+  doc.setFont("helvetica","normal");
+  doc.setFontSize(10.5);
+  doc.setTextColor(30,30,30);
+
+  const lineH = 7.0;
+  let ly = y + 22;
+
+  const rows = [
+    ["Evento", safeText(evento.value)],
+    ["Pisos", `${n}`],
+    ["Tamaños", sizesTxt],
+    ["Rinde aprox.", rinde],
+    ["Altura", safeText(alturaTxt)],
+    ["Capas por piso", `${capas} bizcochos`],
+    ["Sabor", safeText(getSaborPiso(1))],
+    ...(n>=2 ? [["Sabor piso 2", safeText(getSaborPiso(2))]] : []),
+    ...(n===3 ? [["Sabor piso 3", safeText(getSaborPiso(3))]] : []),
+    ...(notaExtra ? [["Nota", notaExtra]] : []),
+    ["Harina", safeText(harina.value)],
+    ["Bizcocho (base)", safeText(bizcocho.value)],
+    ["Relleno", safeText(relleno.value, "Sin relleno")],
+    ["Cobertura", safeText(cobertura.value, "Sencilla")],
+    ["Decoración", getDecorText()],
+    ["Accesorios", getAccText()],
+    ["Lácteos", lacteosTxt()]
+  ];
+
+  rows.forEach(([k,v])=>{
+    doc.setTextColor(...gris);
+    doc.text(`${k}:`, margen+8, ly);
+    doc.setTextColor(20,20,20);
+    doc.text(String(v), margen+54, ly, {maxWidth: pageW - margen*2 - 62});
+    ly += lineH;
+  });
+
+  const totalBoxY = y + 132;
+  doc.setFillColor(...verde);
+  doc.roundedRect(margen, totalBoxY, pageW - margen*2, 24, 5, 5, "F");
+  doc.setTextColor(255,255,255);
+  doc.setFont("helvetica","normal");
+  doc.setFontSize(10);
+  doc.text("Total estimado", margen+10, totalBoxY+10);
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(16);
+  doc.text(`$${money(totals.total)}`, pageW - margen - 10, totalBoxY+16, {align:"right"});
+
+  doc.setFont("helvetica","normal");
+  doc.setFontSize(9);
+  doc.setTextColor(...gris);
+  doc.text(
+    `Mano de obra: $${money(totals.manoObra)} | Adicional asesor: $${money(totals.adicional)} | Altura factor: x${alturaPriceFactor()}`,
+    margen, totalBoxY+34
+  );
+
+  let yImg = totalBoxY + 44; // ~222
+  const hasImg = !!refImageDataUrl;
+
+  if(hasImg){
+    const imgType = pickImageTypeFromDataUrl(refImageDataUrl);
+    const footerStartY = 252;
+    const availableH = footerStartY - yImg;
+
+    const boxW = pageW - margen*2;
+    const boxH = Math.max(0, availableH - 6);
+
+    if(boxH < 40){
+      doc.addPage();
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(12);
+      doc.setTextColor(...verde);
+      doc.text("Imagen de referencia", margen, 22);
+
+      const x = margen;
+      const y0 = 28;
+      const w = boxW;
+      const h = 160;
+      doc.setDrawColor(220,220,220);
+      doc.roundedRect(x, y0, w, h, 4, 4, "S");
+      doc.addImage(refImageDataUrl, imgType, x+2, y0+2, w-4, h-4, undefined, "FAST");
+
+      addPaymentFooter(doc, margen, pageW);
+    }else{
+      doc.setFont("helvetica","bold");
+      doc.setFontSize(10.5);
+      doc.setTextColor(...verde);
+      doc.text("Imagen de referencia", margen, yImg);
+
+      const x = margen;
+      const y0 = yImg + 4;
+      const w = boxW;
+      const h = Math.min(boxH, 70);
+
+      doc.setDrawColor(220,220,220);
+      doc.roundedRect(x, y0, w, h, 4, 4, "S");
+      doc.addImage(refImageDataUrl, imgType, x+2, y0+2, w-4, h-4, undefined, "FAST");
+
+      addPaymentFooter(doc, margen, pageW);
+    }
+  }else{
+    addPaymentFooter(doc, margen, pageW);
+  }
+
+  doc.save("Cotizacion_CakeFit_Eventos.pdf");
+});
+
+/* WhatsApp actualizado */
+document.getElementById("btnEnviar").addEventListener("click", ()=>{
+  const n = Number(pisos.value);
+  const sizesArr = getSizesArray();
+  const sizesTxt = sizesArr.map(s=>`${s}”`).join(" / ");
+
+  const [pMin, pMax] = sumPorciones();
+  const totals = calcularTotal();
+
+  const decoTxt = decoracion.value ? decoracion.options[decoracion.selectedIndex].text : "Sin decoración";
+  const alturaTxt = altura.options[altura.selectedIndex].text;
+
+  const notaExtra = (n===1 ? (notaSabores2.value || "") : (notaSabores.value || "")).trim();
+
+  const msg =
+    `Hola 👋✨%0A` +
+    `Quiero cotizar un cake de *${n} piso${n>1?"s":""}* para *${encodeURIComponent(evento.value)}* 🎂%0A%0A` +
+    `📏 Tamaños: ${encodeURIComponent(sizesTxt || "—")}%0A` +
+    `👥 Rinde aprox: ${pMin} a ${pMax} porciones%0A` +
+    `📐 Altura: ${encodeURIComponent(alturaTxt)}%0A%0A` +
+    `🍰 Sabor: ${encodeURIComponent(getSaborPiso(1) || "—")}%0A` +
+    (n>=2 ? `🍰 Sabor piso 2: ${encodeURIComponent(getSaborPiso(2) || "—")}%0A` : ``) +
+    (n===3 ? `🍰 Sabor piso 3: ${encodeURIComponent(getSaborPiso(3) || "—")}%0A` : ``) +
+    (notaExtra ? `📝 Nota: ${encodeURIComponent(notaExtra)}%0A` : ``) +
+    `%0A🧁 Armado:%0A` +
+    `🌾 Harina: ${encodeURIComponent(harina.value)}%0A` +
+    `🍰 Bizcocho: ${encodeURIComponent(bizcocho.value)}%0A` +
+    `🥧 Relleno: ${encodeURIComponent(relleno.value || "Sin relleno")}%0A` +
+    `🎨 Cobertura: ${encodeURIComponent(cobertura.value || "Sencilla")}%0A` +
+    `✨ Decoración: ${encodeURIComponent(decoTxt)}%0A%0A` +
+    (tema.value.trim() ? `📝 Tema: ${encodeURIComponent(tema.value.trim())}%0A` : ``) +
+    `%0A💵 Total estimado: $${money(totals.total)}%0A` +
+    `Incluye mano de obra: $${money(totals.manoObra)} + adicional asesor: $${money(totals.adicional)}%0A%0A` +
+    `¿Me ayudas con disponibilidad y confirmación final?`;
+
+  window.open(`https://wa.me/50768636913?text=${msg}`, "_blank");
+});
+</script>
+
+</body>
+</html>

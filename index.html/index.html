@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cake Fit | Inicio</title>
+
+<style>
+:root{
+  --verde:#044626;
+  --verde-claro:#e9f5ef;
+  --verde-oscuro:#03351d;
+  --dorado:#d1a23d;
+  --gris:#5f6f66;
+  --fondo:#f4faf7;
+  --sombra:0 18px 40px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:
+    radial-gradient(900px 450px at 10% 10%, rgba(4,70,38,.18), transparent 60%),
+    radial-gradient(900px 450px at 90% 15%, rgba(209,162,61,.18), transparent 60%),
+    linear-gradient(180deg,var(--fondo),#ffffff);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* CARD PRINCIPAL */
+.card{
+  background:white;
+  width:100%;
+  max-width:420px;
+  border-radius:24px;
+  padding:34px 28px 30px;
+  text-align:center;
+  box-shadow:var(--sombra);
+  position:relative;
+  overflow:hidden;
+}
+
+/* DECORACIÓN SUPERIOR */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:120px;
+  background:linear-gradient(135deg,var(--verde),var(--dorado));
+  opacity:.12;
+}
+
+/* LOGO */
+.logo{
+  width:72px;
+  height:72px;
+  margin:0 auto 10px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--verde),var(--dorado));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:1px;
+  box-shadow:0 12px 25px rgba(4,70,38,.35);
+}
+
+h1{
+  margin:14px 0 6px;
+  color:var(--verde);
+  font-size:26px;
+}
+
+.subtitle{
+  color:var(--gris);
+  font-size:14px;
+  margin-bottom:26px;
+  line-height:1.5;
+}
+
+/* OPCIONES */
+.options{
+  display:grid;
+  gap:16px;
+}
+
+/* BOTONES TIPO CARD */
+.action{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:18px;
+  border-radius:18px;
+  cursor:pointer;
+  border:1px solid transparent;
+  font-size:15px;
+  font-weight:700;
+  transition:all .25s ease;
+  user-select:none;
+}
+
+.action span{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* PERSONALIZADO */
+.personalizado{
+  background:linear-gradient(135deg,var(--verde),var(--verde-oscuro));
+  color:white;
+  box-shadow:0 10px 22px rgba(4,70,38,.25);
+}
+.personalizado:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(4,70,38,.35);
+}
+
+/* VITRINA */
+.vitrina{
+  background:linear-gradient(135deg,var(--dorado),#e2bc67);
+  color:white;
+  box-shadow:0 10px 22px rgba(209,162,61,.25);
+}
+.vitrina:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(209,162,61,.35);
+}
+
+/* ✅ NUEVO: DELIVERY */
+.delivery{
+  background:linear-gradient(135deg,#1f6f46,#0f3e27);
+  color:white;
+  box-shadow:0 10px 22px rgba(31,111,70,.25);
+}
+.delivery:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(31,111,70,.35);
+}
+
+/* ICONO FLECHA */
+.arrow{
+  font-size:20px;
+  opacity:.85;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:26px;
+  font-size:12px;
+  color:var(--gris);
+}
+
+.footer b{
+  color:var(--verde);
+}
+
+/* RESPONSIVE */
+@media (max-width:420px){
+  .card{
+    padding:28px 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="logo">CF</div>
+
+  <h1>Bienvenido a Cake Fit</h1>
+  <p class="subtitle">
+    Pastelería saludable <b>sin gluten</b> y <b>sin azúcar</b><br>
+    ¿Cómo deseas tu cake hoy?
+  </p>
+
+  <div class="options">
+    <div class="action personalizado" onclick="location.href='personalizado.html'">
+      <span>🎂 P|21ersonalizar mi cake</span>
+      <span class="arrow">›</span>
+    </div>
+
+    <div class="action vitrina" onclick="location.href='vitrina.html'">
+      <span>🍰 Seleccionar cake de vitrina</span>
+      <span class="arrow">›</span>
+    </div>
+
+    <!-- ✅ NUEVO BOTÓN DELIVERY -->
+    <div class="action delivery" onclick="location.href='delivery-cotizacion.html'">
+      <span>🚚 Calcular delivery</span>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    💚 Cake Fit · <b>Hecho con amor y conciencia</b>
+  </div>
+
+</div>
+
+</body>
+</html>
+
+
